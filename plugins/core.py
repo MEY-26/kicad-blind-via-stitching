@@ -13,7 +13,7 @@ from shapely.geometry import LineString, MultiPolygon, Point, Polygon
 from shapely.ops import unary_union
 from shapely.prepared import prep
 
-VERSION = '0.1.0'
+VERSION = '0.1.1'
 NM = 1_000_000  # nanometres per millimetre
 
 PATTERNS = ('square', 'staggered', 'hexagonal', 'perimeter', 'perimeter_grid')

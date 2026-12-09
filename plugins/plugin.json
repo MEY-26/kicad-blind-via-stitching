@@ -1,8 +1,8 @@
 {
   "$schema": "https://go.kicad.org/api/schemas/v1",
   "identifier": "com.github.mey-26.kicad-blind-via-stitching",
-  "name": "Blind Via Stitching",
-  "description": "Stitch vias between any copper layer pair (through, blind, buried or micro) with grid, hexagonal or perimeter-fence patterns. English/Turkish UI.",
+  "name": "Via Placement & Editing",
+  "description": "Preview and place stitching vias, or filter, select, edit and delete existing vias in batches. English/Turkish UI.",
   "runtime": {
     "type": "python",
     "min_version": "3.10"
@@ -10,8 +10,8 @@
   "actions": [
     {
       "identifier": "blind-via-stitching",
-      "name": "Blind Via Stitching",
-      "description": "Place stitching vias between chosen copper layers with a preview",
+      "name": "Via Placement & Editing",
+      "description": "Preview and place new vias or edit existing vias in batches",
       "show-button": true,
       "scopes": [
         "pcb"

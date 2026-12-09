@@ -1,10 +1,10 @@
-# Blind Via Stitching for KiCad
+# Via Placement & Editing for KiCad
 
 [Türkçe](README.tr.md)
 
-Stitch one net with vias between **any pair of copper layers**: through,
-blind, buried or micro vias, with grid, hexagonal or perimeter-fence patterns
-and a live preview. KiCad 10 IPC plugin, English and Turkish interface.
+Preview and place through, blind, buried or microvias between **any pair of
+copper layers**. Filter, select, edit or delete existing vias in batches.
+This KiCad 10 IPC plugin has English and Turkish interfaces.
 
 ## Why
 
@@ -53,7 +53,7 @@ drilling through the inner signal layers.
 ## Use
 
 1. Fill the zones (**B**) or tick *Refill zones before calculating*.
-2. Start **Blind Via Stitching** from the PCB editor toolbar.
+2. Start **Via Placement & Editing** from the PCB editor toolbar.
 3. Choose the net, start and end layers, via size, pattern and area. For
    *Selected shapes / zones*, select them on the PCB and press *Use PCB
    selection* (the window stays on top).

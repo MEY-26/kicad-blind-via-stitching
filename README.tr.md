@@ -1,11 +1,10 @@
-# KiCad için Kör Via Dikişi (Blind Via Stitching)
+# KiCad için Via Yerleştirme ve Düzenleme
 
 [English](README.md)
 
-Bir neti **istediğin iki bakır katman arasında** vialarla dik: delikli
-(through), kör (blind), gömülü (buried) veya mikro via; ızgara, altıgen veya
-kenar çiti desenleri ve canlı önizleme. KiCad 10 IPC eklentisi, Türkçe ve
-İngilizce arayüz.
+Delikli, kör, gömülü veya mikro viaları **istediğin iki bakır katman arasında**
+önizle ve yerleştir. Karttaki mevcut viaları filtrele, seç, topluca düzenle
+veya sil. KiCad 10 IPC eklentisinin Türkçe ve İngilizce arayüzleri vardır.
 
 ## Neden
 
@@ -55,7 +54,7 @@ bağlamak gerekir.
 ## Kullanım
 
 1. Zonları doldur (**B**) veya *Hesaplamadan önce zonları doldur* seçeneğini aç.
-2. PCB düzenleyici araç çubuğundan **Kör Via Dikişi**'ni başlat.
+2. PCB düzenleyici araç çubuğundan **Via Placement & Editing** eklentisini başlat.
 3. Neti, başlangıç ve bitiş katmanını, via ölçüsünü, deseni ve alanı seç.
    *Seçili şekiller / zonlar* için bunları PCB'de seç ve *PCB seçimini al*
    düğmesine bas (pencere üstte kalır).

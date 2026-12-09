@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 
 MESSAGES = {
-    'title': ('Blind Via Stitching', 'Kör Via Dikişi'),
+    'title': ('Via Placement & Editing', 'Via Yerleştirme ve Düzenleme'),
     'language': ('Language', 'Dil'),
     'grp_via': ('Via', 'Via'),
     'grp_layers': ('Layer span', 'Katman aralığı'),
@@ -224,7 +224,7 @@ MESSAGES = {
     'confirm_delete': ('Delete {n} vias (net {net}, {span})?', '{n} via silinsin mi (net {net}, {span})?'),
     'act_delete': ('deleting vias', 'vialar silinirken'),
     'undo_delete': ('Delete {n} vias', '{n} via sil'),
-    'undo_message': ('Blind via stitching: {n} vias on {net}', 'Kör via dikişi: {net} netinde {n} via'),
+    'undo_message': ('Place {n} vias on {net}', '{net} netine {n} via yerleştir'),
 }
 
 

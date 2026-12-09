@@ -34,7 +34,7 @@ def build(root=None, output=None):
     contents['resources/icon.png'] = (source/'icon.png').read_bytes()
     contents['metadata.json'] = (json.dumps(metadata, indent=2, ensure_ascii=False)+'\n').encode('utf-8')
     output.mkdir(parents=True, exist_ok=True)
-    archive = output/f'Blind_Via_Stitching-{version}-pcm.zip'
+    archive = output/f'Via_Placement_and_Editing-{version}-pcm.zip'
     with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for name, data in sorted(contents.items()):
             info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
