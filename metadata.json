@@ -1,0 +1,37 @@
+{
+  "$schema": "https://go.kicad.org/pcm/schemas/v2",
+  "name": "Blind Via Stitching",
+  "description": "Via stitching between any copper layer pair: through, blind, buried or micro vias with grid, hex or fence patterns. English/Turkish UI.",
+  "description_full": "Blind Via Stitching places stitching vias for one net between the copper layers you choose, not only from F.Cu to B.Cu. The via type follows the span automatically (through, blind or buried) and microvias can be selected. Patterns: square grid, staggered rows, hexagonal, perimeter fence (with several rows) and perimeter fence plus inner grid, with independent X/Y spacing. The placement area can be the overlap of the net's filled copper on the start and end layers (or every layer of the span), shapes or zones you select on the PCB (any layer, including User layers), or the whole board outline. Vias keep a copper clearance from other-net tracks, pads, vias and graphics on every layer they pass through, a hole-to-hole clearance from existing drills, the board-edge clearance and via keepout rule areas. A live preview shows the area and every via before anything changes. Vias are placed as one undo step and grouped, so a later run on the same net and span can replace them. An Existing vias tab finds vias already on the board, including hand-placed ones, by net, layer span, type and area, then selects them on the PCB or deletes them in one undo step. English/Turkish UI. Windows / KiCad 10.0 testing release.",
+  "identifier": "com.github.mey-26.kicad-blind-via-stitching",
+  "type": "plugin",
+  "author": {
+    "name": "Mehmet Emin Yaman",
+    "contact": {
+      "web": "https://github.com/MEY-26"
+    }
+  },
+  "license": "MIT",
+  "resources": {
+    "homepage": "https://github.com/MEY-26/kicad-blind-via-stitching",
+    "issues": "https://github.com/MEY-26/kicad-blind-via-stitching/issues"
+  },
+  "tags": [
+    "via",
+    "stitching",
+    "blind",
+    "ipc"
+  ],
+  "versions": [
+    {
+      "version": "0.1.0",
+      "status": "testing",
+      "kicad_version": "10.0",
+      "kicad_version_max": "10.0",
+      "runtime": "ipc",
+      "platforms": [
+        "windows"
+      ]
+    }
+  ]
+}
