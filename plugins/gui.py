@@ -890,7 +890,9 @@ class MainFrame(wx.Frame):
             return
         try:
             with wx.BusyCursor():
-                placed, removed, group, group_error = self.adapter.place(params, plan, self.replace.GetValue())
+                placed, removed, group, group_error, grouped_separately = self.adapter.place(
+                    params, plan, self.replace.GetValue()
+                )
                 if self.refill_after.GetValue():
                     self.status.SetLabel(tr('status_refilling'))
                     self.status.Update()
@@ -898,8 +900,11 @@ class MainFrame(wx.Frame):
         except Exception as error:  # noqa: BLE001
             self.error(error)
             return
-        message = (tr('status_placed', n=placed, group=group) if group
-                   else tr('status_placed_ungrouped', n=placed, error=group_error))
+        if group:
+            key = 'status_placed_separate_group' if grouped_separately else 'status_placed'
+            message = tr(key, n=placed, group=group)
+        else:
+            message = tr('status_placed_ungrouped', n=placed, error=group_error)
         if removed:
             message += ' ' + tr('status_removed', n=removed)
         self.planned = None

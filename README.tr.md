@@ -39,8 +39,9 @@ bağlamak gerekir.
   zon bakırından kaçınılır.
 - Hiçbir şey değişmeden önce alanın, izinli bölgenin ve her vianın **önizlemesi**.
   *Viaları yerleştir* kartı yeniden okur, kart değiştiyse işlemi durdurur.
-- Tek **geri alma adımı** (Ctrl+Z). Vialar `Via Stitching <net> <başlangıç>-<bitiş>`
-  adlı gruba konur; aynı net ve aralıkla sonraki çalıştırma bunları değiştirebilir.
+- Vialar `Via Stitching <net> <başlangıç>-<bitiş>` adlı gruba konur. Aynı net
+  ve aralıkla sonraki çalıştırma bunları değiştirebilir. KiCad grubu ayrı bir
+  işlemde oluşturursa önce grubu, sonra viaları geri almak için iki kez Ctrl+Z kullan.
 - **Mevcut vialar** sekmesi: kartta zaten bulunan viaları (elle yerleştirdiklerin
   dahil) net (veya tümü), tam katman aralığı (veya tümü), tip ve konuma göre bul
   (tüm kart, alınan alanın içi veya yalnız PCB'de seçili vialar). Eşleşenler

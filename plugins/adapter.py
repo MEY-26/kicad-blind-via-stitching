@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import time
+from uuid import uuid4
 
 from kipy import KiCad
 from kipy.errors import ApiError
@@ -11,11 +12,14 @@ from kipy.board_types import (ArcTrack, BoardArc, BoardCircle, BoardPolygon, Boa
                               BoardSegment, Group, PadType, Via, Zone)
 from kipy.geometry import PolygonWithHoles, Vector2
 from kipy.common_types import Commit
-from kipy.proto.common.commands.editor_commands_pb2 import (BeginCommit, BeginCommitResponse,
-                                                           CommitAction, EndCommit, EndCommitResponse)
+from kipy.proto.common.commands.editor_commands_pb2 import (
+    BeginCommit, BeginCommitResponse, CommitAction, CreateItems, CreateItemsResponse,
+    EndCommit, EndCommitResponse, ItemStatusCode,
+)
 from kipy.proto.common.types.base_types_pb2 import KIID, ItemHeader
 from kipy.proto.board import board_types_pb2 as bt
 from kipy.proto.board.board_types_pb2 import BoardLayer, PadStackShape, ViaType
+from kipy.util import pack_any
 from shapely.geometry import LineString, Point, box
 from shapely.ops import polygonize, unary_union
 
@@ -70,7 +74,11 @@ def wrong_props(padstack_proto, values, annular=core.KEEP):
     wrong = []
     for name, value in values.items():
         (group, field), mapping = PROP_FIELDS[name]
-        if getattr(getattr(padstack_proto, group), field) != mapping[value]:
+        actual = getattr(getattr(padstack_proto, group), field)
+        # KiCad omits unset optional overrides when serializing the padstack.
+        if value == 'rules' and actual == 0:
+            continue
+        if actual != mapping[value]:
             wrong.append(name)
     if annular != core.KEEP and padstack_proto.unconnected_layer_removal != ANNULAR[annular]:
         wrong.append('annular')
@@ -582,17 +590,26 @@ class KiCadAdapter:
             # Some KiCad builds refuse a group of items created in the same commit;
             # grouping after the commit costs one extra undo step but keeps "replace" working.
             grouped, group_error = self._make_group(name, created)
-        return len(created), removed, name if grouped else '', group_error
+            return len(created), removed, name if grouped else '', group_error, grouped
+        return len(created), removed, name, group_error, False
 
     def _make_group(self, name, items):
         group = Group()
+        group.proto.id.value = str(uuid4())
         group.proto.name = name
         group.items = items
+        command = CreateItems()
+        command.header.document.CopyFrom(self.board.document)
+        command.items.append(pack_any(group.proto))
         try:
-            made = self.retry(self.board.create_items, group)
-            return bool(made), '' if made else 'no group returned'
+            # kicad-python unwraps the echoed item even if KiCad rejected it.
+            response = self.retry(self.board.client.send, command, CreateItemsResponse)
         except ApiError as error:
             return False, str(error)
+        if not response.created_items:
+            return False, 'no group returned'
+        status = response.created_items[0].status
+        return status.code == ItemStatusCode.ISC_OK, status.error_message
 
     def _check(self, via, params, kind):
         lo, hi = sorted((params.start, params.end))

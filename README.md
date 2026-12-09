@@ -37,9 +37,9 @@ drilling through the inner signal layers.
   other-net zone copper.
 - **Preview** of the area, the allowed region and every via before anything
   changes. *Place vias* re-reads the board and refuses if it changed.
-- One **undo step** (Ctrl+Z). Vias are grouped as
-  `Via Stitching <net> <start>-<end>`; a later run with the same net and span
-  can replace them.
+- Vias are grouped as `Via Stitching <net> <start>-<end>`. A later run with
+  the same net and span can replace them. If KiCad creates the group in a
+  separate transaction, use Ctrl+Z twice to undo the group and the vias.
 - **Existing vias** tab: find vias already on the board, including hand-placed
   ones, by net (or any), exact layer span (or any), type, and location (whole
   board, inside a captured area, or only vias selected on the PCB). Matches are

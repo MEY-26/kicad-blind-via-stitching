@@ -85,6 +85,8 @@ MESSAGES = {
     'status_refilling': ('Refilling zones…', 'Zonlar dolduruluyor…'),
     'status_placed': ('{n} vias placed as one undo step (Ctrl+Z reverts). Group: {group}',
                       '{n} via tek geri alma adımı olarak yerleştirildi (Ctrl+Z geri alır). Grup: {group}'),
+    'status_placed_separate_group': ('{n} vias placed. Undo twice to remove the group and the vias. Group: {group}',
+                                     '{n} via yerleştirildi. Grup ve vialar için iki kez geri al. Grup: {group}'),
     'status_placed_ungrouped': ('{n} vias placed (Ctrl+Z reverts), but KiCad did not group them, so '
                                 '"Replace" cannot find them later; use the Existing vias tab. {error}',
                                 '{n} via yerleştirildi (Ctrl+Z geri alır) ama KiCad onları gruplamadı; '

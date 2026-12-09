@@ -63,6 +63,14 @@ class PadstackWriteTests(unittest.TestCase):
         ps.drill.capped = bt.VDCM_CAPPED  # as if KiCad changed it
         self.assertEqual(adapter.prop_mismatches(ps, params()), ['capping'])
 
+    def test_unset_ipc_overrides_follow_rules_but_do_not_match_explicit_values(self):
+        ps = Via().proto.pad_stack
+        self.assertEqual(adapter.prop_mismatches(ps, params()), [])
+        self.assertEqual(
+            adapter.prop_mismatches(ps, params(props=(('front_tenting', 'yes'), ('filling', 'no')))),
+            ['front_tenting', 'filling'],
+        )
+
 
 if __name__ == '__main__':
     unittest.main()
